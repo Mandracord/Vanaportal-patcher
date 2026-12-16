@@ -1,0 +1,64 @@
+<Window x:Class="VanaportalPatcher.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Vana Portal Patcher">
+  <Grid x:Name="Root" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" Padding="22" RowDefinitions="Auto,Auto,*,Auto" MinWidth="520" MinHeight="420">
+    <Grid ColumnDefinitions="*,Auto">
+      <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+        <Image Source="ms-appx:///Assets/icon.png" Width="40" Height="40" Stretch="Uniform" />
+        <TextBlock Text="Vanaportal Patcher" FontSize="25" FontWeight="SemiBold" VerticalAlignment="Center" />
+      </StackPanel>
+      <Button x:Name="ThemeToggle" Grid.Column="1" Click="ThemeToggle_Click" VerticalAlignment="Center" ToolTipService.ToolTip="Switch appearance">
+        <StackPanel Orientation="Horizontal" Spacing="9">
+          <FontIcon x:Name="ThemeIcon" Glyph="&#xE706;" />
+          <TextBlock x:Name="ThemeLabel" Text="Dark mode" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+    </Grid>
+    <StackPanel Grid.Row="1" Margin="0,24,0,22" Spacing="10">
+      <TextBlock Text="Installation" FontSize="13" FontWeight="SemiBold" />
+      <Border Padding="16" CornerRadius="10" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+        <TextBlock x:Name="InstallPathText" Text="Searching PlayOnline registry…" FontSize="13" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+      </Border>
+    </StackPanel>
+    <Grid Grid.Row="2" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="16">
+      <TextBlock Text="Version Update" FontSize="13" FontWeight="SemiBold" />
+      <Border Grid.Row="1" Padding="18" CornerRadius="10" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+        <StackPanel Spacing="8">
+          <TextBlock x:Name="PatchNameText" Text="Loading update…" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
+          <TextBlock x:Name="PatchVersionText" Text="Version —" FontSize="14" />
+          <TextBlock x:Name="PatchSizeText" Text="Size: —" FontSize="13" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+          <TextBlock x:Name="DownloadLocationText" Text="" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
+          <StackPanel Orientation="Horizontal" Spacing="7">
+            <FontIcon x:Name="ChecksumIcon" Glyph="&#xE73E;" FontSize="14" Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+            <TextBlock Text="SHA-256 Verified" FontSize="13" VerticalAlignment="Center" />
+          </StackPanel>
+          <ProgressBar x:Name="TaskProgress" Minimum="0" Maximum="100" Height="4" Visibility="Collapsed" />
+        </StackPanel>
+      </Border>
+      <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
+        <Button x:Name="DownloadButton" Click="Download_Click" IsEnabled="False" Style="{StaticResource AccentButtonStyle}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <FontIcon Glyph="&#xE896;" />
+            <TextBlock Text="Download Update" />
+          </StackPanel>
+        </Button>
+        <Button x:Name="InstallButton" Click="Install_Click" IsEnabled="False">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <FontIcon Glyph="&#xE8B7;" />
+            <TextBlock Text="Install Update" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+      <Border Grid.Row="3" Padding="14" CornerRadius="8" Background="{ThemeResource SubtleFillColorSecondaryBrush}" VerticalAlignment="Top">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+          <StackPanel Spacing="5"><TextBlock Text="Activity" FontWeight="SemiBold" FontSize="12"/><TextBlock x:Name="StatusText" Text="Ready" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" /></StackPanel>
+          <Button x:Name="CopyErrorButton" Grid.Column="1" Click="CopyError_Click" Visibility="Collapsed" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="6"><FontIcon Glyph="&#xE8C8;"/><TextBlock Text="Copy details"/></StackPanel>
+          </Button>
+        </Grid>
+      </Border>
+    </Grid>
+    <TextBlock Grid.Row="3" Margin="0,16,0,0" Text="Downloads are checksum verified before installation." FontSize="11" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+  </Grid>
+</Window>

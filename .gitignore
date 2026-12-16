@@ -1,0 +1,19 @@
+# Build outputs
+bin/
+obj/
+artifacts/
+publish/
+release-assets/
+.package-tmp/
+
+# IDE and local tooling
+.vs/
+.vscode/
+*.user
+*.suo
+*.cache
+
+# Temporary installer and download files
+*.download
+*.vanaportal-patch-tmp
+*.log

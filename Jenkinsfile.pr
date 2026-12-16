@@ -1,0 +1,15 @@
+pipeline {
+    agent { label 'windows-pr' }
+    options { skipDefaultCheckout() }
+    stages {
+        stage('Validate and build Store package') {
+            when { beforeAgent true; changeRequest() }
+            steps {
+                deleteDir()
+                checkout scm
+                pwsh './ci/store.ps1'
+            }
+            post { always { deleteDir() } }
+        }
+    }
+}
