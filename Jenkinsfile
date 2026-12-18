@@ -16,6 +16,6 @@ pipeline {
     }
     post {
         success { archiveArtifacts artifacts: 'release-assets/*.msixupload', fingerprint: true }
-        always { deleteDir() }
+        cleanup { deleteDir() }
     }
 }
