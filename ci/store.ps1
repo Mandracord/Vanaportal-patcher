@@ -23,6 +23,7 @@ dotnet publish $project --configuration Release --runtime win-x64 `
   -p:WindowsAppSDKSelfContained=true `
   -p:AppxPackage=true `
   -p:AppxPackageSigningEnabled=false `
+  -p:UapAppxPackageBuildMode=StoreUpload `
   -p:AppxPackageUploadEnabled=true `
   -p:GenerateAppxPackageOnBuild=true `
   -p:AppxBundle=Never `
