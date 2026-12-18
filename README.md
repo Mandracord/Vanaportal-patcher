@@ -10,6 +10,23 @@ Updates are provided by [Vana Portal Downloads](https://vana-portal.com/download
 - Checks the download before installing it.
 - Copies update files into the game folder and replaces files with matching names.
 - Supports light and dark appearance.
+- Closes the app after successful installation of version update files automatically.
+
+#
+
+![alt](Assets/Demo/demo-1.png)
+*Start screen*
+
+![alt](Assets/Demo/demo-2.png)
+*Start screen, light mode*
+
+
+![alt](Assets/Demo/demo-3.png)
+*Downloaded latest update to temp folder*
+
+
+![alt](Assets/Demo/demo-4.png)
+*Dialog window with warning about what will happen during installation.*
 
 ## Build from source
 
