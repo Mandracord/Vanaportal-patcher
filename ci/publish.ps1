@@ -44,7 +44,7 @@ foreach ($asset in $assets) {
     Invoke-RestMethod -Method Delete -Uri "$api/releases/assets/$($oldAsset.id)" -Headers $headers
   }
   $name = [uri]::EscapeDataString($asset.Name)
-  Invoke-RestMethod -Method Post -Uri "$uploadBase?name=$name" -Headers $headers `
+  Invoke-RestMethod -Method Post -Uri "${uploadBase}?name=$name" -Headers $headers `
     -ContentType 'application/octet-stream' -InFile $asset.FullName | Out-Null
   Write-Host "Uploaded $($asset.Name) to $tag"
 }
