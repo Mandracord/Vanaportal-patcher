@@ -5,7 +5,7 @@ pipeline {
         disableConcurrentBuilds()
         buildDiscarder(logRotator(numToKeepStr: '10', artifactNumToKeepStr: '5'))
     }
-    triggers { pollSCM('H/5 * * * *') }
+    triggers { githubPush() }
     stages {
         stage('Checkout') {
             steps {
