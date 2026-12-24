@@ -2,7 +2,7 @@ pipeline {
     agent { label 'windows' }
     options {
         skipDefaultCheckout()
-        disableConcurrentBuilds()
+        disableConcurrentBuilds(abortPrevious: true)
         buildDiscarder(logRotator(numToKeepStr: '10', artifactNumToKeepStr: '5'))
     }
     triggers { githubPush() }
