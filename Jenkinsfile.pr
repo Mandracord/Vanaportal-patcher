@@ -1,6 +1,6 @@
 pipeline {
     agent { label 'windows-pr' }
-    options { skipDefaultCheckout() }
+    options { skipDefaultCheckout(); disableConcurrentBuilds(abortPrevious: true) }
     stages {
         stage('Validate and build Store package') {
             when { beforeAgent true; changeRequest() }
